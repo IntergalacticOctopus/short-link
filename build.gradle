@@ -1,0 +1,50 @@
+plugins {
+    id "java"
+    id "checkstyle"
+}
+
+group = "ru.shortlink"
+version = "1.0.0"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly "org.projectlombok:lombok:1.18.34"
+    annotationProcessor "org.projectlombok:lombok:1.18.34"
+
+    testImplementation platform("org.junit:junit-bom:5.11.3")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "FAILED"
+        exceptionFormat "full"
+    }
+}
+
+checkstyle {
+    toolVersion = "10.18.0"
+    maxWarnings = 0
+}
+
+jar {
+    archiveFileName = "short-link.jar"
+    manifest {
+        attributes "Main-Class": "ru.shortlink.ShortLinkApp"
+    }
+}
